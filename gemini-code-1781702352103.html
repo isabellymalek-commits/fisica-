@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Sinais - Espaço de Interação</title>
+    <style>
+        :root {
+            --cor-principal: #2563eb;
+            --cor-fundo: #f8fafc;
+            --cor-card: #ffffff;
+            --cor-texto: #1e293b;
+            --cor-botoes: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background-color: var(--cor-principal);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Container Principal dividido em duas colunas */
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Coluna da Esquerda: Intérprete/Vídeo */
+        .painel-libras {
+            flex: 1;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            border-right: 4px solid var(--cor-botoes);
+        }
+
+        .video-placeholder {
+            width: 90%;
+            height: 80%;
+            border: 2px dashed #64748b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        /* Coluna da Direita: Chat e Interação */
+        .painel-chat {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--cor-card);
+        }
+
+        .historico-chat {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mensagem {
+            padding: 12px 16px;
+            border-radius: 15px;
+            max-width: 80%;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .mensagem.recebida {
+            background-color: var(--cor-botoes);
+            align-self: flex-start;
+        }
+
+        .mensagem.enviada {
+            background-color: var(--cor-principal);
+            color: white;
+            align-self: flex-end;
+        }
+
+        /* Área de Mensagens Rápidas (Essencial para comunicação visual rápida) */
+        .mensagens-rapidas {
+            display: flex;
+            gap: 8px;
+            padding: 10px;
+            background-color: #f1f5f9;
+            overflow-x: auto;
+            border-top: 1px solid var(--cor-botoes);
+        }
+
+        .btn-rapido {
+            background-color: white;
+            border: 2px solid var(--cor-principal);
+            color: var(--cor-texto);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+            font-size: 1rem;
+            transition: transform 0.1s;
+        }
+
+        .btn-rapido:active {
+            transform: scale(0.95);
+        }
+
+        /* Área de Digitação */
+        .formulario-chat {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+            background-color: var(--cor-card);
+            border-top: 2px solid var(--cor-botoes);
+        }
+
+        .input-chat {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--cor-botoes);
+            border-radius: 25px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .input-chat:focus {
+            border-color: var(--cor-principal);
+        }
+
+        .btn-enviar {
+            background-color: var(--cor-principal);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .painel-libras {
+                height: 40vh;
+                flex: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🤟 Conecta Sinais - Chat Acessível</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="painel-libras">
+            <div class="video-placeholder">
+                <span style="font-size: 3rem;">📷 / 🤟</span>
+                <p style="margin-top: 10px; font-weight: bold;">Espaço para Vídeo / Intérprete Virtual</p>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 5px;">(Aqui pode ser integrada uma chamada de vídeo ou o plugin do Hand Talk / VLibras)</p>
+            </div>
+        </div>
+
+        <div class="painel-chat">
+            
+            <div class="historico-chat" id="chat-historico">
+                <div class="mensagem recebida">
+                    Olá! Seja bem-vindo ao nosso espaço interativo. 😊
+                </div>
+                <div class="mensagem recebida">
+                    Como posso te ajudar hoje? Você pode digitar ou usar os botões rápidos.
+                </div>
+            </div>
+
+            <div class="mensagens-rapidas">
+                <button class="btn-rapido" onclick="enviarRapido('Oi! Tudo bem? 👋')">Oi! 👋</button>
+                <button class="btn-rapido" onclick="enviarRapido('Obrigado(a)! 🙏')">Obrigado! 🙏</button>
+                <button class="btn-rapido" onclick="enviarRapido('Não entendi, pode repetir? 🤔')">Não entendi 🤔</button>
+                <button class="btn-rapido" onclick="enviarRapido('Sim! 👍')">Sim 👍</button>
+                <button class="btn-rapido" onclick="enviarRapido('Não 👎')">Não 👎</button>
+                <button class="btn-rapido" onclick="enviarRapido('Por favor! 🥺')">Por favor 🥺</button>
+            </div>
+
+            <form class="formulario-chat" id="chat-form">
+                <input type="text" id="chat-input" class="input-chat" placeholder="Digite sua mensagem aqui..." autocomplete="off">
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatHistorico = document.getElementById('chat-historico');
+
+        // Função para adicionar mensagem na tela
+        function adicionarMensagem(texto, tipo) {
+            const novaMensagem = document.createElement('div');
+            novaMensagem.classList.add('mensagem', tipo);
+            novaMensagem.innerText = texto;
+            chatHistorico.appendChild(novaMensagem);
+            
+            // Rola o chat para a última mensagem
+            chatHistorico.scrollTop = chatHistorico.scrollHeight;
+        }
+
+        // Evento de envio do formulário de texto
+        chatForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const texto = chatInput.value.trim();
+            
+            if (texto !== '') {
+                adicionarMensagem(texto, 'enviada');
+                chatInput.value = '';
+                
+                // Simulação de resposta automática após 1 segundo
+                setTimeout(() => {
+                    adicionarMensagem('Entendido! 👍 Estou processando sua mensagem.', 'recebida');
+                }, 1000);
+            }
+        });
+
+        // Função para os botões de mensagens rápidas
+        function enviarRapido(texto) {
+            adicionarMensagem(texto, 'enviada');
+            
+            // Resposta simulada
+            setTimeout(() => {
+                adicionarMensagem('Ok! Recebi seu sinal. 😊', 'recebida');
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
